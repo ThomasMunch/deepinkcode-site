@@ -141,6 +141,7 @@ HOME = {
 }
 
 # GafferGrid band on the home page. "status" is the one-line availability note.
+GAFFERGRID_APP_STORE = "https://apps.apple.com/app/gaffergrid-film-set-planner/id6824168173"
 GAFFERGRID = {
     "en": {
         "url": "https://gaffergrid.com/",

@@ -246,11 +246,14 @@ body { overflow-x: clip; }
 .gg-body { margin: 0; color: rgba(243,243,245,.72); }
 .gg-chips { list-style: none; padding: 0; margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .gg-chips li { font-size: .85rem; padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.16); color: rgba(243,243,245,.86); }
+.gg-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 22px; }
+.gg-actions .badge-as img { height: 44px; }
+.gg-actions .badge:focus-visible { outline-color: #cdbd9f; }
 .gg-cta {
-  display: inline-block; margin-top: 22px; padding: 11px 22px; border-radius: 999px;
-  background: #f3f3f5; color: #17181b; font-weight: 700; text-decoration: none;
+  display: inline-block; padding: 10px 20px; border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.35); color: #f3f3f5; font-weight: 700; text-decoration: none;
 }
-.gg-cta:hover { background: #fff; }
+.gg-cta:hover { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.6); }
 .gg-cta:focus-visible { outline: 3px solid #cdbd9f; outline-offset: 3px; }
 .gg-status { margin: 12px 0 0; font-size: .88rem; color: rgba(243,243,245,.62); }
 .gg-visual svg { display: block; width: 100%; height: auto; }
