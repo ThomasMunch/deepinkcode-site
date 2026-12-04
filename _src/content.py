@@ -141,7 +141,10 @@ HOME = {
 }
 
 # GafferGrid band on the home page. "status" is the one-line availability note.
-GAFFERGRID_APP_STORE = "https://apps.apple.com/app/gaffergrid-film-set-planner/id6824168173"
+# Mac App Store link per site language. A link without a country goes to the US store, where
+# GafferGrid is not available (nor in Norway), so each language points to a store that has it.
+GAFFERGRID_APP_STORE = "https://apps.apple.com/{country}/app/gaffergrid-film-set-planner/id6824168173?mt=12"
+GAFFERGRID_STORE_COUNTRY = {"en": "gb", "da": "dk", "nl": "nl", "sv": "se", "no": "dk"}
 GAFFERGRID = {
     "en": {
         "url": "https://gaffergrid.com/",

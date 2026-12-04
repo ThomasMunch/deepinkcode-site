@@ -9,7 +9,7 @@ import hashlib, json, os, re, sys
 from html import escape
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from content import LANG_ORDER, LANGS, HOME, SUPPORT, FEATURES, PRIVACY_FAQ, PRICE_FAQ, APP_ORDER, APPS, GAFFERGRID, GAFFERGRID_APP_STORE
+from content import LANG_ORDER, LANGS, HOME, SUPPORT, FEATURES, PRIVACY_FAQ, PRICE_FAQ, APP_ORDER, APPS, GAFFERGRID, GAFFERGRID_APP_STORE, GAFFERGRID_STORE_COUNTRY
 from wordlists import WORDLISTS
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -165,7 +165,7 @@ def build_home(lang):
     <p class="gg-body">{e(G['text'])}</p>
     <ul class="gg-chips">{gg_chips}</ul>
     <div class="gg-actions">
-      <a class="badge badge-mas" href="{e(GAFFERGRID_APP_STORE)}" rel="noopener"><img src="/assets/img/badges/mac-app-store.svg" alt="{e(G['badge_alt'])}" width="156" height="40"></a>
+      <a class="badge badge-mas" href="{e(GAFFERGRID_APP_STORE.format(country=GAFFERGRID_STORE_COUNTRY[lang]))}" rel="noopener"><img src="/assets/img/badges/mac-app-store.svg" alt="{e(G['badge_alt'])}" width="156" height="40"></a>
       <a class="gg-cta" href="{G['url']}" rel="noopener">{e(G['cta'])} <span aria-hidden="true">↗</span></a>
     </div>
     <p class="gg-status">{e(G['status'])}</p>
