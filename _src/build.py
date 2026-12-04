@@ -165,7 +165,7 @@ def build_home(lang):
     <p class="gg-body">{e(G['text'])}</p>
     <ul class="gg-chips">{gg_chips}</ul>
     <div class="gg-actions">
-      <a class="badge badge-as" href="{e(GAFFERGRID_APP_STORE)}" rel="noopener"><img src="/assets/img/badges/app-store.svg" alt="{e(LANGS[lang]['as_alt'])}" width="120" height="40"></a>
+      <a class="badge badge-mas" href="{e(GAFFERGRID_APP_STORE)}" rel="noopener"><img src="/assets/img/badges/mac-app-store.svg" alt="{e(G['badge_alt'])}" width="156" height="40"></a>
       <a class="gg-cta" href="{G['url']}" rel="noopener">{e(G['cta'])} <span aria-hidden="true">↗</span></a>
     </div>
     <p class="gg-status">{e(G['status'])}</p>

@@ -247,7 +247,7 @@ body { overflow-x: clip; }
 .gg-chips { list-style: none; padding: 0; margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .gg-chips li { font-size: .85rem; padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.16); color: rgba(243,243,245,.86); }
 .gg-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 22px; }
-.gg-actions .badge-as img { height: 44px; }
+.gg-actions .badge-mas img { height: 44px; }
 .gg-actions .badge:focus-visible { outline-color: #cdbd9f; }
 .gg-cta {
   display: inline-block; padding: 10px 20px; border-radius: 999px;

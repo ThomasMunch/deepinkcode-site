@@ -151,6 +151,7 @@ GAFFERGRID = {
         "chips": ["Light from wattage and distance", "Gear and pack lists as PDF", "No login, works offline"],
         "status": "Available now on the Mac App Store",
         "cta": "Visit gaffergrid.com",
+        "badge_alt": "Download on the Mac App Store",
     },
     "da": {
         "url": "https://gaffergrid.com/da/",
@@ -160,6 +161,7 @@ GAFFERGRID = {
         "chips": ["Lys ud fra watt og afstand", "Grej- og pakkelister som PDF", "Uden login, virker offline"],
         "status": "Ude nu på Mac App Store",
         "cta": "Besøg gaffergrid.com",
+        "badge_alt": "Hent i Mac App Store",
     },
     "nl": {
         "url": "https://gaffergrid.com/",
@@ -169,6 +171,7 @@ GAFFERGRID = {
         "chips": ["Licht op basis van wattage en afstand", "Materiaal- en paklijsten als pdf", "Geen login, werkt offline"],
         "status": "Nu verkrijgbaar in de Mac App Store · Website in het Engels",
         "cta": "Bezoek gaffergrid.com",
+        "badge_alt": "Download in de Mac App Store",
     },
     "sv": {
         "url": "https://gaffergrid.com/",
@@ -178,6 +181,7 @@ GAFFERGRID = {
         "chips": ["Ljus utifrån watt och avstånd", "Utrustnings- och packlistor som pdf", "Ingen inloggning, fungerar offline"],
         "status": "Finns nu på Mac App Store · Webbplatsen är på engelska",
         "cta": "Besök gaffergrid.com",
+        "badge_alt": "Hämta i Mac App Store",
     },
     "no": {
         "url": "https://gaffergrid.com/",
@@ -187,6 +191,7 @@ GAFFERGRID = {
         "chips": ["Lys ut fra watt og avstand", "Utstyrs- og pakkelister som PDF", "Ingen innlogging, virker offline"],
         "status": "Ute nå på Mac App Store · Nettstedet er på engelsk",
         "cta": "Besøk gaffergrid.com",
+        "badge_alt": "Last ned i Mac App Store",
     },
 }
 
