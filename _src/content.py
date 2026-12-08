@@ -335,6 +335,7 @@ APPS = {
     },
     "da": {
       "title": "Wordfeud hjælp – find bedste ord fra et skærmbillede",
+      "h1": "Wordfeud hjælp – Wordfeud Solver",
       "desc": "Gratis Wordfeud-hjælp: tag et skærmbillede, og appen viser de ord, der giver flest point, og hvor de skal ligge. Til iPhone og Android. Ingen reklamer.",
       "tagline": "Find det bedste Wordfeud-træk ud fra ét skærmbillede.",
       "intro": "Sidder du fast på et svært Wordfeud-bræt og leder efter det perfekte ord? Wordfeud Solver læser dit bræt fra et skærmbillede og viser de bedste træk, sorteret efter point.",
@@ -352,6 +353,7 @@ APPS = {
     },
     "nl": {
       "title": "Wordfeud hulp – vind het beste woord via een screenshot",
+      "h1": "Wordfeud hulp – Wordfeud Solver",
       "desc": "Gratis Wordfeud hulp en woordzoeker: maak een screenshot en de app toont de woorden met de meeste punten en waar je ze legt. Voor iPhone en Android.",
       "tagline": "Vind de Wordfeud-zet met de meeste punten vanuit één screenshot.",
       "intro": "Zit je vast op een lastig Wordfeud-bord en zoek je het perfecte woord? Wordfeud Solver leest je bord uit een screenshot en laat de beste zetten zien, gesorteerd op punten.",
@@ -369,6 +371,7 @@ APPS = {
     },
     "sv": {
       "title": "Wordfeud-hjälp – hitta bästa draget från en skärmbild",
+      "h1": "Wordfeud-hjälp – Wordfeud Solver",
       "desc": "Gratis Wordfeud-hjälp: ta en skärmbild så visar appen orden som ger flest poäng och var de ska läggas. För iPhone och Android. Ingen reklam.",
       "tagline": "Hitta Wordfeud-draget som ger flest poäng från en enda skärmbild.",
       "intro": "Sitter du fast på en knepig Wordfeud-plan och letar efter det perfekta ordet? Wordfeud Solver läser din spelplan från en skärmbild och visar de bästa dragen, sorterade efter poäng.",
@@ -386,6 +389,7 @@ APPS = {
     },
     "no": {
       "title": "Wordfeud hjelp – finn beste ord fra et skjermbilde",
+      "h1": "Wordfeud hjelp – Wordfeud Solver",
       "desc": "Gratis Wordfeud-hjelp: ta et skjermbilde, så viser appen ordene som gir flest poeng og hvor de skal legges. For iPhone og Android. Ingen reklame.",
       "tagline": "Finn Wordfeud-trekket som gir flest poeng fra ett enkelt skjermbilde.",
       "intro": "Står du fast på et vanskelig Wordfeud-brett og leter etter det perfekte ordet? Wordfeud Solver leser brettet ditt fra et skjermbilde og viser de beste trekkene, sortert etter poeng.",

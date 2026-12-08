@@ -41,18 +41,29 @@ WORDLISTS = {
         "link": "Se alle tobogstavsord og ord med Z, X og C →",
     },
     "nl": {
-        "title": "Wordfeud 2-letterwoorden en woorden met Q, X en Y",
-        "desc": "Alle woorden van twee letters in Nederlandse Wordfeud en korte woorden met Q, X en Y, met punten. Gratis woordenlijst van Wordfeud Solver.",
-        "h1": "Wordfeud woorden: alle 2-letterwoorden en woorden met Q, X en Y",
-        "intro": "Woorden van twee letters en de dure letters beslissen vaak een potje Wordfeud. Hier vind je alle 2-letterwoorden uit de Nederlandse woordenlijst en de korte woorden met Q, X en Y, met de punten per woord.",
+        "title": "Wordfeud woordenlijst – woorden met 2 of 3 letters, Q, X en Y",
+        "desc": "Wordfeud woordenlijst: alle woorden van 2 en 3 letters en woorden met Q, X, Y en Z, met punten. Gratis Wordfeud hulp van Wordfeud Solver, de woordzoeker.",
+        "h1": "Wordfeud woordenlijst: woorden van 2 en 3 letters en woorden met Q, X, Y en Z",
+        "intro": "Korte woorden en de dure letters beslissen vaak een potje Wordfeud. Hier vind je alle woorden van 2 en 3 letters uit de Nederlandse woordenlijst en de woorden met Q, X, Y en Z, met de punten per woord.",
+        "toc": "Op deze pagina",
         "two_h2": "Alle woorden van 2 letters ({n})",
+        "three_h2": "Alle woorden van 3 letters ({n})",
+        "three_sub": "Op alfabet. Leg je een woord van 2 letters, dan maak je er met één letter vaak een woord van 3 letters van.",
         "letter_h2": "Woorden met {L} ({p} punten per letter)",
-        "letter_sub": "2 en 3 letters, meeste punten eerst",
+        "letter_sub": "2 tot en met {m} letters, meeste punten eerst",
         "pts": "p",
         "tips_h2": "Tips",
         "tips": ["Leg een woord langs een ander woord, zodat je in één zet punten krijgt voor meerdere woorden van twee letters.",
                  "Leg Q, X en Y op een dubbele of driedubbele letterwaarde – liefst zo dat ze in twee richtingen tellen.",
+                 "Met de Q heb je meestal een U nodig. Zonder U kan het bijvoorbeeld met QAT, QALY en QIPAO.",
                  "Bewaar de blanco letter voor een woord dat veel punten oplevert."],
+        "faq_h2": "Veelgestelde vragen",
+        "faq": [("Hoeveel woorden van 2 letters zijn er in Wordfeud?",
+                 "In de Nederlandse woordenlijst die Wordfeud Solver gebruikt staan {two} woorden van twee letters en {three} woorden van drie letters. Ze staan allemaal op deze pagina."),
+                ("Welke korte woorden met X en Y leveren veel punten op?",
+                 "De X en de Y zijn elk 8 punten waard. Korte woorden zijn bijvoorbeeld EX, XI, YO, BOX, FAX, GYM en BOY – handig om in een krappe hoek veel punten te scoren."),
+                ("Hoe vind ik het beste woord voor mijn bord?",
+                 "Een woordenlijst helpt je de korte woorden te leren. Voor de beste zet op jouw eigen bord gebruik je een woordzoeker zoals Wordfeud Solver: maak een screenshot in Wordfeud en de app toont de woorden met de meeste punten en waar je ze legt.")],
         "cta_h2": "Vind de beste zet voor jouw bord",
         "cta": "Wordfeud Solver leest je bord uit een screenshot en toont de woorden met de meeste punten en waar je ze legt.",
         "cta_link": "Meer over Wordfeud Solver →",
@@ -98,3 +109,38 @@ WORDLISTS = {
         "link": "Se alle tobokstavsord og ord med C, W og Æ →",
     },
 }
+
+# Words With Friends word list: English only (/words-with-friends-words/). Data: wordlist_data.json["wwf"].
+WWF_WORDLIST_PATH = "words-with-friends-words/"
+WWF_WORDLIST = {
+    "title": "Words With Friends 2-Letter Words & Q Words Without U",
+    "desc": "All 2-letter words for Words With Friends, Q words without U and short Z, X and J words, with WWF points. Free word list from Words With Friends Solver.",
+    "h1": "Words With Friends word list: 2-letter words, Q without U, and words with Z, X and J",
+    "intro": "Short words and the 10-point tiles win a lot of Words With Friends games. Here are all two-letter words in the English dictionary that Words With Friends Solver uses, every Q word that doesn’t need a U, and the short words with Q, Z, X and J – with the Words With Friends points for each word.",
+    "toc": "On this page",
+    "two_h2": "All 2-letter words ({n})",
+    "qnou_h2": "Q words without U ({n})",
+    "qnou_sub": "Every word in the list with a Q and no U, highest points first",
+    "letter_h2": "Words with {L} ({p} points per tile)",
+    "letter_sub": "2 and 3 letters, highest points first",
+    "pts": "pts",
+    "tips_h2": "Tips",
+    "tips": ["QI, ZA, XI and JO let you play a 10- or 8-point tile in a tight spot – and score it in both directions.",
+             "Put Q, Z, X and J on a double or triple letter square where they count in two words at once.",
+             "Stuck with a Q and no U? QI, QAT and QAID are in the list above."],
+    "finder_h2": "Looking for a Words With Friends word finder?",
+    "finder": "A word list helps you learn the short words. For the best move on your actual board, Words With Friends Solver works as a WWF word finder and helper in one: take a screenshot of your game and it shows the highest-scoring words and exactly where to play them – no typing in letters.",
+    "cta_link": "Read more about Words With Friends Solver →",
+    "source": "The lists come from the English dictionary (based on ENABLE) that Words With Friends Solver uses. Points are Words With Friends tile values without bonus squares. A few words may be judged differently in Words With Friends itself.",
+    "home_link": "2-letter words and Q words without U →",
+}
+# Link from the Words With Friends app page in every language (the word list itself is in English).
+WWF_WORDLIST_LINK = {
+    "en": "Words With Friends word list: 2-letter words and Q without U →",
+    "da": "Ordliste til Words With Friends (engelsk): tobogstavsord og Q uden U →",
+    "nl": "Woordenlijst voor Words With Friends (Engels): 2-letterwoorden en Q zonder U →",
+    "sv": "Ordlista för Words With Friends (engelska): tvåbokstavsord och Q utan U →",
+    "no": "Ordliste for Words With Friends (engelsk): tobokstavsord og Q uten U →",
+}
+# Cross-link from the English Wordfeud word list.
+WWF_CROSSLINK_EN = "Playing Words With Friends? See the Words With Friends word list →"

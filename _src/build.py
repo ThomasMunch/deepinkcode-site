@@ -10,7 +10,7 @@ from html import escape
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from content import LANG_ORDER, LANGS, HOME, SUPPORT, FEATURES, PRIVACY_FAQ, PRICE_FAQ, APP_ORDER, APPS, GAFFERGRID, GAFFERGRID_APP_STORE, GAFFERGRID_STORE_COUNTRY
-from wordlists import WORDLISTS
+from wordlists import WORDLISTS, WWF_WORDLIST, WWF_WORDLIST_PATH, WWF_WORDLIST_LINK, WWF_CROSSLINK_EN
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://deepinkcode.com"
@@ -40,10 +40,11 @@ def lang_switch(cur, paths):
                      f'title="{LANGS[l]["name"]}"{cur_attr}>{l.upper()}</a>')
     return '<span class="langs">' + "".join(links) + "</span>"
 
-def head(lang, title, desc, path, image, ld=None, app_store=None):
+def head(lang, title, desc, path, image, ld=None, app_store=None, langs=None):
+    """langs: the languages this page exists in (default: all)."""
     L = LANGS[lang]
     alts = "".join(f'<link rel="alternate" hreflang="{LANGS[l]["html"]}" href="{BASE}{url(l, path)}">\n'
-                   for l in LANG_ORDER)
+                   for l in (langs or LANG_ORDER))
     alts += f'<link rel="alternate" hreflang="x-default" href="{BASE}{url("en", path)}">\n'
     out = f"""<!doctype html>
 <html lang="{L['html']}">
@@ -76,10 +77,11 @@ def head(lang, title, desc, path, image, ld=None, app_store=None):
 """
     return out
 
-def header(lang, path, current):
+def header(lang, path, current, paths=None):
+    """paths: lang -> link target in the language switcher (default: the same page in each language)."""
     L = LANGS[lang]
     cur = lambda k: ' aria-current="page"' if k == current else ""
-    paths = {l: url(l, path) for l in LANG_ORDER}
+    paths = paths or {l: url(l, path) for l in LANG_ORDER}
     return f"""<header class="site-header">
   <div class="wrap">
     <a class="brand" href="{url(lang, '')}"><img src="/assets/img/logo-wide.svg" alt="DeepInkCode" width="222" height="58"></a>
@@ -143,8 +145,11 @@ def build_home(lang):
     cards = ""
     for slug in APP_ORDER:
         a = APPS[slug]
-        card_extra = (f'\n    <a class="more more-sub" href="{url(lang, WORDLIST_PATH)}">{e(WORDLISTS[lang]["link"])}</a>'
-                      if slug == "wordfeud-solver" else "")
+        card_extra = ""
+        if slug == "wordfeud-solver":
+            card_extra = f'\n    <a class="more more-sub" href="{url(lang, WORDLIST_PATH)}">{e(WORDLISTS[lang]["link"])}</a>'
+        elif slug == "words-with-friends-solver" and lang == "en":
+            card_extra = f'\n    <a class="more more-sub" href="/{WWF_WORDLIST_PATH}">{e(WWF_WORDLIST["home_link"])}</a>'
         cards += f"""  <article class="card card-{a['cls']}">
     <div class="card-head"><img src="/assets/img/apps/{a['img']}-icon.webp" alt="" width="64" height="64"><h2>{a['name']}</h2></div>
     <p>{e(a[lang]['tagline'])}</p>
@@ -240,13 +245,16 @@ def build_app(lang, slug):
     others = "\n".join(f'      <li><a href="{url(lang, s + "/")}">{APPS[s]["name"]}</a></li>'
                        for s in APP_ORDER if s != slug)
     note = f'\n    <p class="note">{e(c["note"])}</p>' if c["note"] else "\n    "
-    wordlist_link = (f'<p class="wordlist-link"><a href="{url(lang, WORDLIST_PATH)}">{e(WORDLISTS[lang]["link"])}</a></p>\n'
-                     if slug == "wordfeud-solver" else "")
+    wordlist_link = ""
+    if slug == "wordfeud-solver":
+        wordlist_link = f'<p class="wordlist-link"><a href="{url(lang, WORDLIST_PATH)}">{e(WORDLISTS[lang]["link"])}</a></p>\n'
+    elif slug == "words-with-friends-solver":
+        wordlist_link = f'<p class="wordlist-link"><a href="/{WWF_WORDLIST_PATH}" hreflang="en">{e(WWF_WORDLIST_LINK[lang])}</a></p>\n'
     html = head(lang, c["title"], c["desc"], path, f"/assets/img/apps/{shot_base}-1.webp", ld, a["as"]) + header(lang, path, None) + f"""<main class="wrap app app-{a['cls']}">
 <section class="app-hero">
   <img class="app-icon" src="/assets/img/apps/{a['img']}-icon.webp" alt="{a['name']} {L['icon']}" width="128" height="128">
   <div>
-    <h1>{a['name']}</h1>
+    <h1>{e(c.get('h1', a['name']))}</h1>
     <p class="tagline">{e(c['tagline'])}</p>
     {badges(lang, a, "app")}{note}
   </div>
@@ -293,25 +301,50 @@ def build_app(lang, slug):
 def chips(words, unit):
     return "\n".join(f'    <li><span class="w">{e(w)}</span><span class="pts">{p}&nbsp;{unit}</span></li>' for w, p in words)
 
+def word_section(sid, h2, words, unit, sub=None, plain=False):
+    """One word-list section. plain=True lists bare words (no points) in a compact run."""
+    sub_html = f'\n  <p class="note">{e(sub)}</p>' if sub else ""
+    if plain:
+        body = '  <ul class="wordrun">\n' + "\n".join(f"    <li>{e(w)}</li>" for w in words) + "\n  </ul>"
+    else:
+        body = f'  <ul class="wordgrid">\n{chips(words, unit)}\n  </ul>'
+    return f"""<section class="app-section" id="{sid}">
+  <h2>{e(h2)}</h2>{sub_html}
+{body}
+</section>"""
+
+def toc(label, items):
+    """items: (section id, heading)"""
+    links = "\n".join(f'    <li><a href="#{sid}">{e(h)}</a></li>' for sid, h in items)
+    return f'<nav class="toc" aria-label="{e(label)}">\n  <p>{e(label)}</p>\n  <ul>\n{links}\n  </ul>\n</nav>'
+
+def faq_section(h2, items):
+    faq = "\n".join(f'  <div class="faq-item"><h3>{e(q)}</h3><p>{e(a)}</p></div>' for q, a in items)
+    return f'<section class="app-section faq" id="faq">\n  <h2>{e(h2)}</h2>\n{faq}\n</section>'
+
 def build_wordlist(lang):
     T, D, L = WORDLISTS[lang], WORDLIST_DATA[lang], LANGS[lang]
     a, path = APPS["wordfeud-solver"], WORDLIST_PATH
+    unit = T["pts"]
     two = sorted(D["two"])
-    sections = [f"""<section class="app-section">
-  <h2>{e(T['two_h2'].format(n=len(two)))}</h2>
-  <ul class="wordgrid">
-{chips(two, e(T['pts']))}
-  </ul>
-</section>"""]
-    for b in D["letters"]:
-        sections.append(f"""<section class="app-section">
-  <h2>{e(T['letter_h2'].format(L=b['letter'], p=b['points']))}</h2>
-  <p class="note">{e(T['letter_sub'])}</p>
-  <ul class="wordgrid">
-{chips(b['words'], e(T['pts']))}
-  </ul>
-</section>""")
+    three = D.get("three", [])
+    parts = [("two", T["two_h2"].format(n=len(two)), word_section("two", T["two_h2"].format(n=len(two)), two, unit))]
+    if three:
+        h = T["three_h2"].format(n=len(three))
+        parts.append(("three", h, word_section("three", h, three, unit, T["three_sub"], plain=True)))
+    for i, b in enumerate(D["letters"], 1):
+        h = T["letter_h2"].format(L=b["letter"], p=b["points"])
+        parts.append((f"letter-{i}", h, word_section(f"letter-{i}", h, b["words"], unit, T["letter_sub"].format(m=b["max"]))))
+    faq = ""
+    if T.get("faq"):
+        faq = faq_section(T["faq_h2"], [(q, ans.format(two=len(two), three=len(three))) for q, ans in T["faq"]])
+    nav = ""
+    if T.get("toc"):
+        items = [(sid, h) for sid, h, _ in parts] + ([("faq", T["faq_h2"])] if faq else [])
+        nav = toc(T["toc"], items)
     tips = "\n".join(f"      <li>{e(t)}</li>" for t in T["tips"])
+    cross = (f'\n<p class="wordlist-link"><a href="/{WWF_WORDLIST_PATH}">{e(WWF_CROSSLINK_EN)}</a></p>'
+             if lang == "en" else "")
     ld = {"@context": "https://schema.org", "@type": "Article", "headline": T["h1"], "description": T["desc"],
           "inLanguage": L["html"], "url": BASE + url(lang, path),
           "publisher": {"@type": "Organization", "name": "DeepInkCode", "url": BASE + "/"}}
@@ -319,9 +352,10 @@ def build_wordlist(lang):
     html = head(lang, T["title"], T["desc"], path, f"/assets/img/apps/{shot}-1.webp", ld) + header(lang, path, "words") + f"""<main class="wrap app app-{a['cls']} wordlist">
 <section class="page">
   <h1>{e(T['h1'])}</h1>
-  <p class="lead">{e(T['intro'])}</p>
+  <p class="lead">{e(T['intro'])}</p>{cross}
 </section>
-{chr(10).join(sections)}
+{nav}
+{chr(10).join(p for _, _, p in parts)}
 <section class="app-section">
   <h2>{e(T['tips_h2'])}</h2>
   <ul class="checks">
@@ -333,6 +367,48 @@ def build_wordlist(lang):
   <div class="card-head"><img src="/assets/img/apps/{a['img']}-icon.webp" alt="" width="56" height="56"><p>{e(T['cta'])}</p></div>
   {badges(lang, a, "wordlist")}
   <p><a href="{url(lang, 'wordfeud-solver/')}">{e(T['cta_link'])}</a></p>
+</section>
+{faq}
+<p class="note disclaimer">{e(T['source'])} {e(a[lang]['disclaimer'])}</p>
+</main>
+""" + footer(lang)
+    write(lang, path, html)
+
+def build_wwf_wordlist():
+    """English-only Words With Friends word list. Other languages' switcher links go to their WWF app page."""
+    T, D, lang = WWF_WORDLIST, WORDLIST_DATA["wwf"], "en"
+    a, path = APPS["words-with-friends-solver"], WWF_WORDLIST_PATH
+    unit = T["pts"]
+    two = sorted(D["two"])
+    parts = [("two", T["two_h2"].format(n=len(two)), two, None),
+             ("q-without-u", T["qnou_h2"].format(n=len(D["q_no_u"])), D["q_no_u"], T["qnou_sub"])]
+    for i, b in enumerate(D["letters"], 1):
+        parts.append((f"letter-{i}", T["letter_h2"].format(L=b["letter"], p=b["points"]), b["words"], T["letter_sub"]))
+    sections = "\n".join(word_section(sid, h, ws, unit, sub) for sid, h, ws, sub in parts)
+    nav = toc(T["toc"], [(sid, h) for sid, h, _, _ in parts] + [("word-finder", T["finder_h2"])])
+    tips = "\n".join(f"      <li>{e(t)}</li>" for t in T["tips"])
+    ld = {"@context": "https://schema.org", "@type": "Article", "headline": T["h1"], "description": T["desc"],
+          "inLanguage": "en", "url": BASE + url(lang, path),
+          "publisher": {"@type": "Organization", "name": "DeepInkCode", "url": BASE + "/"}}
+    switch = {l: url(l, path) if l == "en" else url(l, "words-with-friends-solver/") for l in LANG_ORDER}
+    html = head(lang, T["title"], T["desc"], path, f"/assets/img/apps/{a['img']}-1.webp", ld, langs=["en"]) + header(lang, path, "words", switch) + f"""<main class="wrap app app-{a['cls']} wordlist">
+<section class="page">
+  <h1>{e(T['h1'])}</h1>
+  <p class="lead">{e(T['intro'])}</p>
+</section>
+{nav}
+{sections}
+<section class="app-section">
+  <h2>{e(T['tips_h2'])}</h2>
+  <ul class="checks">
+{tips}
+  </ul>
+</section>
+<section class="app-section wl-cta" id="word-finder">
+  <h2>{e(T['finder_h2'])}</h2>
+  <div class="card-head"><img src="/assets/img/apps/{a['img']}-icon.webp" alt="" width="56" height="56"><p>{e(T['finder'])}</p></div>
+  {badges(lang, a, "wordlist")}
+  <p><a href="{url(lang, 'words-with-friends-solver/')}">{e(T['cta_link'])}</a></p>
 </section>
 <p class="note disclaimer">{e(T['source'])} {e(a[lang]['disclaimer'])}</p>
 </main>
@@ -383,6 +459,9 @@ def build_sitemap():
             out += ["  <url>", f"    <loc>{BASE}{url(lang, p)}</loc>"]
             out += [f'    <xhtml:link rel="alternate" hreflang="{LANGS[l]["html"]}" href="{BASE}{url(l, p)}"/>' for l in LANG_ORDER]
             out += [f'    <xhtml:link rel="alternate" hreflang="x-default" href="{BASE}{url("en", p)}"/>', "  </url>"]
+    out += ["  <url>", f"    <loc>{BASE}/{WWF_WORDLIST_PATH}</loc>",
+            f'    <xhtml:link rel="alternate" hreflang="en" href="{BASE}/{WWF_WORDLIST_PATH}"/>',
+            f'    <xhtml:link rel="alternate" hreflang="x-default" href="{BASE}/{WWF_WORDLIST_PATH}"/>', "  </url>"]
     out += [f"  <url><loc>{BASE}/privacy-policy-website/</loc></url>",
             f"  <url><loc>{BASE}/da/privatlivspolitik/</loc></url>",
             f"  <url><loc>{BASE}/terms-of-use/</loc></url>", "</urlset>"]
@@ -395,7 +474,8 @@ if __name__ == "__main__":
         build_wordlist(lang)
         for slug in APP_ORDER:
             build_app(lang, slug)
+    build_wwf_wordlist()
     patch_privacy()
     patch_css_links()
     build_sitemap()
-    print("built", len(LANG_ORDER) * (3 + len(APP_ORDER)), "pages")
+    print("built", len(LANG_ORDER) * (3 + len(APP_ORDER)) + 1, "pages")
