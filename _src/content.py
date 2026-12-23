@@ -291,11 +291,11 @@ FEATURES = {
 }
 
 PRIVACY_FAQ = {
-    "en": ("Are my screenshots uploaded anywhere?", "No. Screenshots are only used to read the board and are never sent anywhere. The app can delete them for you afterwards."),
-    "da": ("Bliver mine skærmbilleder sendt nogen steder hen?", "Nej. Skærmbillederne bruges kun til at læse brættet og sendes aldrig videre. Appen kan slette dem bagefter."),
-    "nl": ("Worden mijn screenshots ergens naartoe gestuurd?", "Nee. Screenshots worden alleen gebruikt om het bord te lezen en worden nergens naartoe gestuurd. De app kan ze daarna voor je verwijderen."),
-    "sv": ("Skickas mina skärmbilder någonstans?", "Nej. Skärmbilderna används bara för att läsa spelplanen och skickas aldrig vidare. Appen kan radera dem åt dig efteråt."),
-    "no": ("Blir skjermbildene mine sendt noe sted?", "Nei. Skjermbildene brukes bare til å lese brettet og sendes aldri videre. Appen kan slette dem for deg etterpå."),
+    "en": ("Are my screenshots uploaded anywhere?", "No. Screenshots are only used to read the board on your phone. They only leave it if you send us an email that includes one. The app can delete them for you afterwards."),
+    "da": ("Bliver mine skærmbilleder sendt nogen steder hen?", "Nej. Skærmbillederne bruges kun til at læse brættet på din telefon. De forlader den kun, hvis du sender os en mail med et skærmbillede. Appen kan slette dem bagefter."),
+    "nl": ("Worden mijn screenshots ergens naartoe gestuurd?", "Nee. Screenshots worden alleen gebruikt om het bord op je telefoon te lezen. Ze verlaten je telefoon alleen als je ons een e-mail met een screenshot stuurt. De app kan ze daarna voor je verwijderen."),
+    "sv": ("Skickas mina skärmbilder någonstans?", "Nej. Skärmbilderna används bara för att läsa spelplanen på din telefon. De lämnar den bara om du skickar ett mejl med en skärmbild till oss. Appen kan radera dem åt dig efteråt."),
+    "no": ("Blir skjermbildene mine sendt noe sted?", "Nei. Skjermbildene brukes bare til å lese brettet på telefonen din. De forlater den bare hvis du sender oss en e-post med et skjermbilde. Appen kan slette dem for deg etterpå."),
 }
 
 PRICE_FAQ = {
